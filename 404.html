@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ru" data-season="winter" data-season-server="winter">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* До отрисовки: выбранный посетителем сезон (на время визита) и флаг включённого JS. */
+(function (d) {
+  d.classList.add('js');
+  try {
+    var s = sessionStorage.getItem('o38.season');
+    if (s === 'winter' || s === 'summer') d.setAttribute('data-season', s);
+  } catch (e) {}
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduce-motion');
+  /* Страховка: если скрипты не загрузились, контент не должен остаться невидимым */
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (!window.O38 || !window.O38.ready) d.classList.add('no-reveal'); }, 1500);
+  });
+})(document.documentElement);
+</script>
+<title>Страница не найдена — ОЛЬХОН38</title>
+<meta name="description" content="Такой страницы на сайте нет. Вернитесь на главную или выберите экскурсию.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#062033">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ОЛЬХОН38">
+<meta property="og:title" content="Страница не найдена — ОЛЬХОН38">
+<meta property="og:description" content="Такой страницы на сайте нет. Вернитесь на главную или выберите экскурсию.">
+<meta property="og:image" content="https://etozhejohan.github.io/olkhon38/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ОЛЬХОН38 — С комфортом по Байкалу">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://etozhejohan.github.io/olkhon38/assets/img/og-image.jpg">
+<meta name="twitter:title" content="Страница не найдена — ОЛЬХОН38">
+<meta name="twitter:description" content="Такой страницы на сайте нет. Вернитесь на главную или выберите экскурсию.">
+<link rel="icon" href="/olkhon38/assets/img/favicon.svg?v=tpk1pi" type="image/svg+xml">
+<link rel="icon" href="/olkhon38/assets/img/favicon-32.png?v=tpk1pi" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/olkhon38/assets/img/apple-touch-icon.png?v=tpk1pi">
+<link rel="manifest" href="/olkhon38/manifest.webmanifest">
+<link rel="preload" href="/olkhon38/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/olkhon38/assets/fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/olkhon38/assets/dist/site.css?v=tpkxp8">
+<script>
+window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
+(function (d, c) {
+  if (!c.available) { d.classList.add('ny-hidden'); return; }
+  d.classList.add('ny-available');
+  if (!c.showButton) d.classList.add('ny-hidden');
+  var on = c.defaultOn;
+  if (c.showButton) {
+    try {
+      var v = localStorage.getItem('o38.newyear');
+      if (v === '1') on = true; else if (v === '0') on = false;
+    } catch (e) {}
+  }
+  if (on) d.classList.add('is-newyear');
+})(document.documentElement, window.O38_NY);
+</script>
+</head>
+<body class="page page--404">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<header class="header site-header header--solid is-scrolled" id="site-header" data-header>
+  <div class="header__bg" aria-hidden="true"></div>
+  <div class="header__inner wrap wrap--wide">
+    <a class="header__logo" href="/olkhon38/" aria-label="ОЛЬХОН38 — на главную" style="--d:0">
+      <svg class="icon icon--logo header__mark" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-logo"></use></svg>      <span class="header__brand">ОЛЬХОН<span class="header__brand-num">38</span></span>
+    </a>
+
+        <nav class="header__nav" aria-label="Основное меню" style="--d:1">
+      <ul class="header__menu">
+                <li><a class="header__link" href="/olkhon38/#tours" data-target="tours" data-nav-link>Экскурсии</a></li>
+                <li><a class="header__link" href="/olkhon38/#routes" data-target="routes" data-nav-link>Маршруты</a></li>
+                <li><a class="header__link" href="/olkhon38/#gallery" data-target="gallery" data-nav-link>Фото</a></li>
+                <li><a class="header__link" href="/olkhon38/#reviews" data-target="reviews" data-nav-link>Отзывы</a></li>
+                <li><a class="header__link" href="/olkhon38/#howto" data-target="howto" data-nav-link>Как добраться</a></li>
+                <li><a class="header__link" href="/olkhon38/#contacts" data-target="contacts" data-nav-link>Контакты</a></li>
+              </ul>
+      <span class="header__puck" aria-hidden="true"></span>
+    </nav>
+    
+    <div class="header__tools" style="--d:2">
+      <div class="header-season header__season" role="group" aria-label="Сезон на сайте"><span class="header-season__thumb" aria-hidden="true"></span><button type="button" class="header-season__btn header-season__btn--winter" data-season-set="winter" aria-pressed="true"><svg class="icon icon--snowflake header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-snowflake"></use></svg><span class="header-season__label">Зима</span></button><button type="button" class="header-season__btn header-season__btn--summer" data-season-set="summer" aria-pressed="false"><svg class="icon icon--sun header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-sun"></use></svg><span class="header-season__label">Лето</span></button></div>
+            <button type="button" class="header__ny" data-newyear-toggle aria-pressed="false" aria-label="Новогодний режим">
+        <svg class="icon icon--tree header__ny-icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-tree"></use></svg>        <span class="header__tip" aria-hidden="true">Новогодний режим</span>
+      </button>
+      
+            <a class="header__phone tnum" href="tel:+79501276707" aria-label="Позвонить — Юлия: +7 950 127-67-07">
+        <svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg><span>+7 950 127-67-07</span>
+      </a>
+      
+      <button type="button" class="btn btn--primary btn--sm header__cta js-header-book" data-book="">Забронировать</button>
+
+      <button type="button" class="header__burger" aria-controls="header-drawer" aria-expanded="false" aria-label="Открыть меню">
+        <span class="header__burger-line"></span><span class="header__burger-line"></span><span class="header__burger-line"></span>
+      </button>
+    </div>
+  </div>
+  <div class="header__progress" aria-hidden="true"><span></span></div>
+</header>
+
+<div class="header-drawer" id="header-drawer" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <svg class="header-drawer__cracks" viewBox="0 0 400 900" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M400 40 L332 92 L318 160 L262 214 L250 300 L196 352 L188 452 L130 520"/>
+    <path pathLength="1" d="M318 160 L372 236 L360 318 L398 380"/>
+    <path pathLength="1" d="M262 214 L190 230 L128 196 L60 238 L0 222"/>
+    <path pathLength="1" d="M250 300 L300 372 L286 468 L338 560 L330 660"/>
+    <path pathLength="1" d="M196 352 L120 384 L84 470 L20 512"/>
+    <path pathLength="1" d="M188 452 L230 560 L196 640 L214 760 L168 900"/>
+  </svg>
+
+  <nav class="header-drawer__nav" aria-label="Меню">
+    <ul class="header-drawer__menu">
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/#tours" data-target="tours" data-drawer-link style="--i:0">
+          <span>Экскурсии</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/#routes" data-target="routes" data-drawer-link style="--i:1">
+          <span>Маршруты</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/#gallery" data-target="gallery" data-drawer-link style="--i:2">
+          <span>Фото</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/#reviews" data-target="reviews" data-drawer-link style="--i:3">
+          <span>Отзывы</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/#howto" data-target="howto" data-drawer-link style="--i:4">
+          <span>Как добраться</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/#contacts" data-target="contacts" data-drawer-link style="--i:5">
+          <span>Контакты</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+          </ul>
+  </nav>
+
+  <div class="header-drawer__foot">
+        <div class="header-drawer__phones">
+            <a class="header-drawer__phone" href="tel:+79501276707">
+        <span class="header-drawer__phone-label">Юлия</span>        <span class="header-drawer__phone-num tnum">+7 950 127-67-07</span>
+      </a>
+            <a class="header-drawer__phone" href="tel:+79500707390">
+        <span class="header-drawer__phone-label">Надежда, рабочий</span>        <span class="header-drawer__phone-num tnum">+7 950 070-73-90</span>
+      </a>
+          </div>
+    
+        <div class="header-drawer__messengers">
+            <a class="btn btn--ice btn--sm header-drawer__msg" href="https://t.me/olkhon38" target="_blank" rel="noopener" aria-label="Написать в Телеграм">
+        <svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Телеграм</span>
+      </a>
+            <a class="btn btn--ice btn--sm header-drawer__msg" href="https://t.me/Olkhon38Baikal" target="_blank" rel="noopener" aria-label="Наш Телеграм-канал">
+        <svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Наш канал</span>
+      </a>
+          </div>
+    
+        <div class="header-drawer__row">
+      <div class="header-season header-season--lg" role="group" aria-label="Сезон на сайте"><span class="header-season__thumb" aria-hidden="true"></span><button type="button" class="header-season__btn header-season__btn--winter" data-season-set="winter" aria-pressed="true"><svg class="icon icon--snowflake header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-snowflake"></use></svg><span class="header-season__label">Зима</span></button><button type="button" class="header-season__btn header-season__btn--summer" data-season-set="summer" aria-pressed="false"><svg class="icon icon--sun header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-sun"></use></svg><span class="header-season__label">Лето</span></button></div>            <button type="button" class="header-drawer__ny" data-newyear-toggle aria-pressed="false" aria-label="Новогодний режим">
+        <svg class="icon icon--tree" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-tree"></use></svg><span>Новый год</span><span class="header-drawer__ny-dot" aria-hidden="true"></span>
+      </button>
+          </div>
+    
+    <button type="button" class="btn btn--primary btn--lg btn--block header-drawer__cta js-header-book" data-book="">Забронировать</button>
+  </div>
+</div>
+<main id="main" class="main" tabindex="-1">
+<section class="nf surface-deep" aria-labelledby="nf-title">
+  <div class="wrap nf__inner">
+    <div class="nf__scene" data-nf-scene aria-hidden="true">
+      <svg class="nf__svg" viewBox="0 0 600 600" focusable="false">
+        <defs>
+          <radialGradient id="nf-ice" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="#1b5f7d" />
+            <stop offset=".55" stop-color="#0b3350" />
+            <stop offset="1" stop-color="#062033" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="nf-hole" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#020d15" />
+            <stop offset=".7" stop-color="#04182a" />
+            <stop offset="1" stop-color="#0b3350" stop-opacity="0" />
+          </radialGradient>
+          <filter id="nf-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.4" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <circle cx="300" cy="300" r="290" fill="url(#nf-ice)" />
+
+        <g class="nf__bubbles" fill="#a9e4ee">
+          <ellipse cx="128" cy="210" rx="9" ry="6" opacity=".55" /><ellipse cx="138" cy="192" rx="6" ry="4" opacity=".45" /><ellipse cx="145" cy="179" rx="4" ry="2.6" opacity=".35" />
+          <ellipse cx="470" cy="420" rx="10" ry="6.5" opacity=".5" /><ellipse cx="480" cy="401" rx="7" ry="4.5" opacity=".4" /><ellipse cx="487" cy="387" rx="4.5" ry="3" opacity=".3" />
+          <ellipse cx="430" cy="150" rx="6" ry="4" opacity=".4" /><ellipse cx="436" cy="139" rx="4" ry="2.6" opacity=".3" />
+          <ellipse cx="170" cy="450" rx="7" ry="4.6" opacity=".45" /><ellipse cx="177" cy="436" rx="4.6" ry="3" opacity=".35" />
+        </g>
+
+        <ellipse class="nf__hole" cx="300" cy="300" rx="62" ry="50" fill="url(#nf-hole)" />
+
+        <g class="nf__cracks" fill="none" stroke="#bfeef6" stroke-linecap="round" stroke-linejoin="round" filter="url(#nf-glow)">
+          <path pathLength="1" stroke-width="2.6" d="M300 300 L352 262 L386 270 L430 214 L470 206 L512 150" />
+          <path pathLength="1" stroke-width="2.4" d="M300 300 L246 330 L214 318 L170 372 L126 384 L96 436" />
+          <path pathLength="1" stroke-width="2" d="M300 300 L318 360 L298 404 L322 470 L304 530" />
+          <path pathLength="1" stroke-width="2" d="M300 300 L280 238 L300 196 L276 140 L290 80" />
+          <path pathLength="1" stroke-width="1.4" d="M386 270 L420 312 L478 318 L520 352" />
+          <path pathLength="1" stroke-width="1.4" d="M214 318 L176 276 L120 270 L80 236" />
+          <path pathLength="1" stroke-width="1.2" d="M298 404 L250 430 L232 476" />
+          <path pathLength="1" stroke-width="1.2" d="M300 196 L346 176 L370 128" />
+          <path pathLength="1" stroke-width="1" d="M430 214 L410 168 L424 124" />
+          <path pathLength="1" stroke-width="1" d="M170 372 L196 420 L184 470" />
+        </g>
+
+        <g class="nf__orbit">
+          <g class="nf__trail" fill="#e9f5f8">
+            <circle cx="492.3" cy="244.9" r="4.4" opacity="0.42" />
+            <circle cx="479.8" cy="212.3" r="3.8" opacity="0.32" />
+            <circle cx="461.8" cy="182.4" r="3.2" opacity="0.24" />
+            <circle cx="438.9" cy="156.1" r="2.6" opacity="0.16" />
+            <circle cx="411.8" cy="134.2" r="2" opacity="0.1" />
+          </g>
+          <g class="nf__craft" transform="translate(500 300) rotate(180) scale(1.35)">
+            <rect x="-21" y="-34" width="42" height="68" rx="18" fill="#0a1a26" stroke="#5cc8dd" stroke-width="2" />
+            <rect x="-15" y="-25" width="30" height="34" rx="10" fill="#e9f5f8" />
+            <rect x="-11" y="-21" width="22" height="9" rx="4" fill="#5cc8dd" />
+            <circle cx="0" cy="22" r="10" fill="#0a1a26" stroke="#e9f5f8" stroke-width="2.2" />
+            <path class="nf__fan" d="M0 13v18M-9 22h18" stroke="#e9f5f8" stroke-width="2" stroke-linecap="round" />
+            <rect x="-4" y="-38" width="8" height="5" rx="2.5" fill="#d02a55" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="nf__text">
+      <p class="nf__code">Ошибка 404</p>
+      <h1 class="nf__title" id="nf-title">Кажется, лёд здесь тонкий</h1>
+      <p class="nf__lead">Такой страницы нет: возможно, адрес изменился или в нём опечатка. Вернёмся на надёжный берег?</p>
+      <div class="nf__actions">
+        <a class="btn btn--primary btn--lg" href="/olkhon38/"><svg class="icon icon--home" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-home"></use></svg> На главную</a>
+        <a class="btn btn--ice btn--lg" href="/olkhon38/#tours"><svg class="icon icon--ticket" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-ticket"></use></svg> Выбрать экскурсию</a>
+      </div>
+              <p class="nf__help">Искали что-то конкретное? <a class="link" href="https://t.me/olkhon38" target="_blank" rel="noopener">Напишите нам в Телеграм</a> — подскажем.</p>
+          </div>
+  </div>
+</section>
+</main>
+<footer class="footer surface-abyss" id="footer" data-footer>
+  <div class="footer__bubbles" aria-hidden="true">
+    <span class="footer__bubble" style="--x:52.5%;--s:9px;--d:16.9s;--delay:-7.5s;--sw:2.5s;--o:0.58"></span>
+    <span class="footer__bubble" style="--x:56.2%;--s:7px;--d:12.5s;--delay:-5.3s;--sw:3.2s;--o:0.49"></span>
+    <span class="footer__bubble" style="--x:17.2%;--s:15px;--d:18.3s;--delay:-2.8s;--sw:3.7s;--o:0.87"></span>
+    <span class="footer__bubble" style="--x:93.6%;--s:12px;--d:12.7s;--delay:-11.5s;--sw:4.1s;--o:0.60"></span>
+    <span class="footer__bubble" style="--x:90.5%;--s:11px;--d:14.5s;--delay:-0.7s;--sw:4.0s;--o:0.60"></span>
+    <span class="footer__bubble" style="--x:79.1%;--s:5px;--d:16.2s;--delay:-11.6s;--sw:4.1s;--o:0.64"></span>
+    <span class="footer__bubble" style="--x:71.0%;--s:13px;--d:22.1s;--delay:-11.5s;--sw:3.1s;--o:0.53"></span>
+    <span class="footer__bubble" style="--x:28.2%;--s:14px;--d:19.4s;--delay:-7.5s;--sw:3.3s;--o:0.38"></span>
+    <span class="footer__bubble" style="--x:34.2%;--s:14px;--d:22.9s;--delay:-8.4s;--sw:3.2s;--o:0.83"></span>
+    <span class="footer__bubble" style="--x:62.5%;--s:10px;--d:18.7s;--delay:-13.2s;--sw:3.4s;--o:0.74"></span>
+    <span class="footer__bubble" style="--x:9.0%;--s:5px;--d:18.5s;--delay:-5.0s;--sw:3.4s;--o:0.49"></span>
+    <span class="footer__bubble" style="--x:73.3%;--s:5px;--d:16.5s;--delay:-14.4s;--sw:4.2s;--o:0.50"></span>
+    <span class="footer__bubble" style="--x:10.8%;--s:10px;--d:15.4s;--delay:-0.7s;--sw:4.6s;--o:0.73"></span>
+    <span class="footer__bubble" style="--x:18.7%;--s:8px;--d:17.2s;--delay:-13.3s;--sw:3.3s;--o:0.87"></span>
+    <span class="footer__bubble" style="--x:54.3%;--s:12px;--d:21.2s;--delay:-15.8s;--sw:3.9s;--o:0.47"></span>
+    <span class="footer__bubble" style="--x:87.0%;--s:13px;--d:13.4s;--delay:-20.5s;--sw:2.9s;--o:0.85"></span>
+  </div>
+  <svg class="footer__seabed" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 92 C 180 70 330 112 520 92 S 860 68 1040 94 S 1300 116 1440 88"/>
+    <path d="M0 118 C 210 100 380 136 590 116 S 950 98 1150 120 S 1360 132 1440 112"/>
+    <path d="M0 142 C 250 128 440 152 660 140 S 1030 126 1250 144 S 1400 150 1440 138"/>
+  </svg>
+
+  <div class="wrap footer__wrap">
+    <div class="footer__depth" data-reveal="fade">
+      <p class="footer__depth-num num-thin">
+        <span class="footer__depth-digits">1642</span><span class="footer__depth-unit">м</span>
+      </p>
+      <p class="footer__depth-text">Вы на самом дне. Глубже Байкала озёр на Земле нет — пора всплывать и выбирать экскурсию.</p>
+      <button type="button" class="footer__surface" data-surface>
+        <span class="footer__surface-orb" aria-hidden="true">
+          <svg class="icon icon--arrow-up" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-up"></use></svg>          <i class="footer__surface-bubble"></i><i class="footer__surface-bubble"></i><i class="footer__surface-bubble"></i>
+        </span>
+        <span class="footer__surface-text">Всплыть наверх</span>
+      </button>
+    </div>
+
+    <div class="footer__grid" style="--cols:2">
+      <div class="footer__brand">
+        <a class="footer__logo" href="/olkhon38/" aria-label="ОЛЬХОН38, на главную">
+          <span class="footer__logo-mark"><svg class="icon icon--logo" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-logo"></use></svg></span>
+          <span class="footer__logo-word">ОЛЬХОН38</span>
+        </a>
+        <p class="footer__tagline">С комфортом по Байкалу</p>
+        <p class="footer__about">Экскурсии на хивусе и катере по острову Ольхон и Малому Морю. Без посредников: мы местные, родились и выросли здесь.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Байкал с нами">
+        <h2 class="footer__title">Байкал с нами</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="/olkhon38/#tours">Экскурсии</a></li>
+          <li><a class="footer__link" href="/olkhon38/#routes">Карта маршрутов</a></li>
+          <li><a class="footer__link" href="/olkhon38/#baikal">Глубина Байкала</a></li>
+          <li><a class="footer__link" href="/olkhon38/#gallery">Фото</a></li>
+          <li><a class="footer__link" href="/olkhon38/#video">Видео</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Гостям">
+        <h2 class="footer__title">Гостям</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="/olkhon38/#reviews">Отзывы</a></li>
+          <li><a class="footer__link" href="/olkhon38/#howto">Как добраться</a></li>
+          <li><a class="footer__link" href="/olkhon38/#safety">Безопасность на льду</a></li>
+          <li><a class="footer__link" href="/olkhon38/#faq">Вопросы и ответы</a></li>
+          <li><a class="footer__link" href="/olkhon38/#booking">Оставить заявку</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col footer__contacts" id="footer-contacts">
+        <h2 class="footer__title">Связаться</h2>
+        <ul class="footer__phones">
+          <li>
+            <a class="footer__phone tnum" href="tel:+79501276707">+7 950 127-67-07</a>
+            <span class="footer__phone-label">Юлия</span>
+          </li>
+          <li>
+            <a class="footer__phone tnum" href="tel:+79500707390">+7 950 070-73-90</a>
+            <span class="footer__phone-label">Надежда, рабочий</span>
+          </li>
+        </ul>
+        <ul class="footer__msgs">
+          <li><a class="footer__msg footer__msg--telegram" href="https://t.me/olkhon38" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Написать в Телеграм</span></a></li>
+          <li><a class="footer__msg footer__msg--channel" href="https://t.me/Olkhon38Baikal" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Наш Телеграм-канал</span></a></li>
+        </ul>
+        <p class="footer__line"><svg class="icon icon--map-pin" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-map-pin"></use></svg><span>Иркутская область, остров Ольхон, посёлок Хужир<br><a class="footer__link footer__map" href="https://yandex.ru/maps/?text=%D0%A5%D1%83%D0%B6%D0%B8%D1%80%2C%20%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%20%D0%9E%D0%BB%D1%8C%D1%85%D0%BE%D0%BD" target="_blank" rel="noopener">Открыть на карте</a></span></p>
+        <p class="footer__line"><svg class="icon icon--clock" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-clock"></use></svg><span>Ежедневно, по предварительной записи</span></p>
+      </div>
+
+      <nav class="footer__col footer__docs" aria-label="Документы">
+        <h2 class="footer__title">Документы</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="/olkhon38/privacy/">Политика обработки персональных данных</a></li>
+          <li><a class="footer__link" href="/olkhon38/consent/">Согласие на обработку данных</a></li>
+          <li><a class="footer__link" href="/olkhon38/cookies/">Политика cookie</a></li>
+          <li><a class="footer__link" href="/olkhon38/terms/">Условия бронирования</a></li>
+          <li><button type="button" class="footer__link footer__cookie-btn" data-cookies-open>Настройки cookie</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__legal">
+      <p class="footer__req">ИП Фамилия Имя Отчество, ИНН 000000000000, ОГРНИП 000000000000000</p>
+      <p class="footer__req">Юридический адрес: Иркутская область, Ольхонский район, п. Хужир</p>
+      <p class="footer__disclaimer">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Точные даты, время и стоимость подтверждаем при бронировании.</p>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 ОЛЬХОН38</p>
+        <p class="footer__credits">
+          <a class="footer__link" href="https://blackpromt.ru" target="_blank" rel="noopener">Сайт сделан в BlackPromt</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="fab" data-fab>
+  <ul class="fab__menu" id="fab-menu" aria-label="Способы связи">
+    <li class="fab__item" style="--i:0;--a:196deg">
+      <a class="fab__link fab__link--telegram" href="https://t.me/olkhon38" target="_blank" rel="noopener">
+        <span class="fab__icon"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg></span>
+        <span class="fab__label"><b>Написать в Телеграм</b><small class="tnum">@olkhon38</small></span>
+      </a>
+    </li>
+    <li class="fab__item" style="--i:1;--a:252deg">
+      <a class="fab__link fab__link--phone" href="tel:+79501276707">
+        <span class="fab__icon"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg></span>
+        <span class="fab__label"><b>Позвонить</b><small class="tnum">+7 950 127-67-07, Юлия</small></span>
+      </a>
+    </li>
+  </ul>
+  <button type="button" class="fab__btn" aria-expanded="false" aria-controls="fab-menu" aria-label="Связаться с нами">
+    <span class="fab__pulse" aria-hidden="true"></span>
+    <span class="fab__glyph fab__glyph--a" aria-hidden="true"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg></span>
+    <span class="fab__glyph fab__glyph--b" aria-hidden="true"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg></span>
+    <span class="fab__glyph fab__glyph--x" aria-hidden="true"><svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-close"></use></svg></span>
+  </button>
+  <div class="fab__hint" role="status" hidden>
+    <span class="fab__hint-text">Есть вопрос по маршруту? Напишите нам</span>
+    <button type="button" class="fab__hint-close" aria-label="Скрыть подсказку"><svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-close"></use></svg></button>
+  </div>
+</div>
+
+<button type="button" class="totop" data-totop aria-label="Вернуться наверх">
+  <svg class="totop__ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <circle class="totop__track" cx="24" cy="24" r="21"/>
+    <circle class="totop__bar" cx="24" cy="24" r="21" pathLength="100"/>
+  </svg>
+  <svg class="icon icon--arrow-up totop__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-arrow-up"></use></svg></button>
+
+<nav class="mbar" data-mbar aria-label="Быстрая связь">
+  <a class="mbar__act" href="tel:+79501276707"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg><span>Позвонить</span></a>
+  <a class="mbar__act" href="https://t.me/olkhon38" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Телеграм</span></a>
+  <a class="btn btn--primary mbar__book" href="/olkhon38/#booking" data-book=""><svg class="icon icon--ticket" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-ticket"></use></svg><span>Забронировать</span></a>
+</nav>
+<section class="cookies" id="cookies" data-cookies data-mode="always" role="dialog" aria-modal="false" aria-labelledby="cookies-title" aria-describedby="cookies-text" hidden>
+  <div class="cookies__card">
+    <div class="cookies__head">
+      <span class="cookies__mark" aria-hidden="true"><svg class="icon icon--shield" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-shield"></use></svg></span>
+      <h2 class="cookies__title" id="cookies-title">Файлы cookie</h2>
+      <button type="button" class="cookies__more" data-cookies-more aria-expanded="false" aria-controls="cookies-details">Настроить</button>
+      <button type="button" class="cookies__x" data-cookies-dismiss aria-label="Закрыть настройки cookie" hidden><svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-close"></use></svg></button>
+    </div>
+    <p class="cookies__text" id="cookies-text">Сайт использует файлы cookie. Необходимые нужны для работы, аналитические (Яндекс Метрика) включаем только с вашего согласия. Подробнее — в <a class="link" href="/olkhon38/cookies/">политике cookie</a>.</p>
+    <div class="cookies__details" id="cookies-details" hidden>
+      <label class="check cookies__opt">
+        <input class="check__input" type="checkbox" checked disabled>
+        <span class="check__box" aria-hidden="true"><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-check"></use></svg></span>
+        <span class="check__text"><b>Необходимые</b><span>Запоминают ваш выбор и нужны для работы сайта. Отключить нельзя.</span></span>
+      </label>
+      <label class="check cookies__opt">
+        <input class="check__input" type="checkbox" data-cookies-analytics>
+        <span class="check__box" aria-hidden="true"><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-check"></use></svg></span>
+        <span class="check__text"><b>Аналитические</b><span>Яндекс Метрика: обезличенная статистика посещений, чтобы делать сайт удобнее.</span></span>
+      </label>
+    </div>
+    <div class="cookies__actions">
+      <button type="button" class="btn btn--light btn--sm" data-cookies-accept>Принять все</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-cookies-necessary>Только необходимые</button>
+      <button type="button" class="btn btn--light btn--sm" data-cookies-save hidden>Сохранить выбор</button>
+    </div>
+  </div>
+</section>
+<template id="booking-modal-tpl">
+  <div class="bmodal">
+    <span class="bmodal__frost" aria-hidden="true"></span>
+    <form class="bform bform--modal" data-bform="modal" method="post" novalidate aria-labelledby="bm-title">
+    <header class="bform__head">
+    <span class="bform__mark" aria-hidden="true"><svg class="icon icon--ticket" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-ticket"></use></svg></span>
+    <h2 class="bform__title" id="bm-title">Заявка на экскурсию</h2>
+    <p class="bform__lead">В демоверсии можно заполнить форму и посмотреть образец билета. Используйте вымышленные данные. Заявка не отправится.</p>
+  </header>
+  
+  <div class="bform__body" data-bform-body>
+    <div class="form-grid form-grid--2 bform__grid">
+      <div class="field">
+        <label class="field__label" for="bm-name">Как вас зовут<span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="bm-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" enterkeyhint="next" placeholder="Имя">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="bm-phone">Телефон<span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="bm-phone" name="phone" type="tel" required data-phone inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+7 (___) ___-__-__">
+      </div>
+
+      <fieldset class="field field--full bform__contact">
+        <legend class="field__label">Как удобнее связаться</legend>
+        <div class="bform__seg" data-count="4">
+                    <label class="bform__seg-opt">
+            <input class="bform__seg-input" type="radio" name="contact" value="call" data-hint="Перезвоним на этот номер." checked>
+            <span class="bform__seg-ui"><svg class="icon icon--phone bform__seg-icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg><span>Позвонить</span></span>
+          </label>
+                    <label class="bform__seg-opt">
+            <input class="bform__seg-input" type="radio" name="contact" value="telegram" data-hint="Напишем в Телеграм по этому номеру. Если номер скрыт или другой — оставьте ник в комментарии.">
+            <span class="bform__seg-ui"><svg class="icon icon--telegram bform__seg-icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Телеграм</span></span>
+          </label>
+                    <label class="bform__seg-opt">
+            <input class="bform__seg-input" type="radio" name="contact" value="whatsapp" data-hint="Напишем в WhatsApp на этот номер.">
+            <span class="bform__seg-ui"><svg class="icon icon--whatsapp bform__seg-icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-whatsapp"></use></svg><span>WhatsApp</span></span>
+          </label>
+                    <label class="bform__seg-opt">
+            <input class="bform__seg-input" type="radio" name="contact" value="max" data-hint="Напишем в МАКС на этот номер.">
+            <span class="bform__seg-ui"><svg class="icon icon--max bform__seg-icon" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-max"></use></svg><span>МАКС</span></span>
+          </label>
+                  </div>
+        <p class="field__hint bform__contact-hint" data-bform-hint aria-live="polite">Перезвоним на этот номер.</p>
+      </fieldset>
+
+      <div class="field field--full bform__tour">
+        <label class="field__label" for="bm-tour" id="bm-tour-label">Экскурсия</label>
+        <select class="select bform__native" id="bm-tour" name="tour_id" data-bform-tour>
+          <option value="" data-meta="" data-price="">Пока не решили — подскажите</option>
+                    <optgroup label="Зимой на хивусе" data-season="winter">
+                        <option value="na-baikal" data-meta="Выезд в 8:00" data-price="13 000 ₽">«На Байкал» из Иркутска</option>
+                        <option value="yuzhny-bereg" data-meta="10:00–14:00, 14:00–18:00" data-price="5 200 ₽">Южный берег Ольхона</option>
+                        <option value="rassvet-khoboy" data-meta="6:00–10:00" data-price="5 200 ₽">Рассвет на мысе Хобой</option>
+                      </optgroup>
+                    <optgroup label="Летом на катере" data-season="summer">
+                        <option value="ostrova-malogo-morya" data-meta="10:00–15:00, 15:00–20:00" data-price="">Острова Малого Моря</option>
+                        <option value="zakat-kharantsy" data-meta="19:00–20:30" data-price="от 2 000 ₽">Закат на островах Харанцы</option>
+                        <option value="khoboy-kater" data-meta="10:00–14:30, 14:30–19:00" data-price="">Мыс Хобой на катере</option>
+                        <option value="ogoy" data-meta="9:00–12:00, 12:00–15:00, 15:00–18:00" data-price="">Остров Огой</option>
+                        <option value="kombo-khoboy" data-meta="10:00–18:00" data-price="">Хобой на «буханке» и на катере</option>
+                        <option value="transfer-mrs" data-meta="" data-price="">Трансфер на катере из МРС в Хужир</option>
+                      </optgroup>
+                    <optgroup label="Круглый год" data-season="all">
+                        <option value="arenda-katera" data-meta="Почасово" data-price="">Хивус или катер для своей компании</option>
+                        <option value="kejtering" data-meta="По договорённости" data-price="">Обеды и ужины на берегу</option>
+                        <option value="sobytiya" data-meta="По договорённости" data-price="">Праздники и свадьбы на острове</option>
+                      </optgroup>
+                  </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="bm-date">Когда хотите поехать</label>
+        <input class="input bform__date" id="bm-date" name="date" type="date" min="2026-12-06" aria-describedby="bm-date-hint">
+        <span class="field__hint" id="bm-date-hint">Можно оставить пустым — подберём дату вместе</span>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="bm-people">Сколько вас</label>
+        <div class="bform__stepper" data-stepper>
+          <button type="button" class="bform__step" data-step="-1" aria-controls="bm-people" aria-label="На одного человека меньше"><svg class="icon icon--minus" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-minus"></use></svg></button>
+          <input class="input bform__people" id="bm-people" name="people" type="number" min="1" max="30" step="1" value="2" required inputmode="numeric">
+          <button type="button" class="bform__step" data-step="1" aria-controls="bm-people" aria-label="На одного человека больше"><svg class="icon icon--plus" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-plus"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="field field--full">
+        <label class="field__label" for="bm-comment">Комментарий</label>
+        <textarea class="textarea" id="bm-comment" name="comment" rows="3" maxlength="2000" placeholder="Например: будем с детьми, хотим встретить рассвет"></textarea>
+      </div>
+
+      <div class="field field--full bform__consent">
+        <label class="check consent" for="bm-consent"><input class="check__input" type="checkbox" id="bm-consent" name="consent" value="1" required><span class="check__box" aria-hidden="true"><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-check"></use></svg></span><span class="check__text">Даю <a href="/olkhon38/consent/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>      </div>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t" value="1796517671">
+    <div class="bform__actions">
+      <button type="submit" class="btn btn--primary btn--lg bform__submit" data-magnetic><svg class="icon icon--ticket" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-ticket"></use></svg><span>Посмотреть билет</span></button>
+            <p class="bform__call">
+        <span>Или позвоните</span>
+        <a class="bform__call-link" href="tel:+79501276707"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg><span class="tnum">+7 950 127-67-07</span></a>
+      </p>
+          </div>
+    <p class="form-note">Нажимая «Посмотреть билет», вы подтверждаете, что ознакомились с <a href="/olkhon38/privacy/" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>  </div>
+
+  <div class="bform__done" data-bform-done hidden></div>
+
+  <template data-bform-success>
+    <div class="bticket" tabindex="-1">
+      <div class="bticket__paper">
+      <div class="bticket__main">
+        <div class="bticket__top">
+          <span class="bticket__brand"><svg class="icon icon--logo" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-logo"></use></svg><span>ОЛЬХОН38</span></span>
+          <span class="bticket__num tnum" data-fill="num"></span>
+        </div>
+        <h3 class="bticket__title" data-fill="title">Образец билета</h3>
+        <p class="bticket__text">Это пример оформления. Заявка не отправлена, места не забронированы.</p>
+        <dl class="bticket__rows">
+          <div class="bticket__row bticket__row--wide"><dt>Экскурсия</dt><dd data-fill="tour"></dd></div>
+          <div class="bticket__row"><dt>Дата</dt><dd data-fill="date"></dd></div>
+          <div class="bticket__row"><dt>Гостей</dt><dd data-fill="people"></dd></div>
+          <div class="bticket__row bticket__row--wide"><dt>Свяжемся</dt><dd data-fill="contact"></dd></div>
+        </dl>
+      </div>
+      <div class="bticket__stub" aria-hidden="true">
+        <span class="bticket__stub-label">Ольхон, Байкал</span>
+        <span class="bticket__stub-date tnum" data-fill="today"></span>
+        <span class="bticket__stamp"><span class="bticket__stamp-in"><b>Образец билета</b><small data-fill="stampdate"></small></span></span>
+      </div>
+      </div>
+      <div class="bticket__actions">
+                <a class="btn btn--primary" href="https://t.me/olkhon38" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Написать в Телеграм сейчас</span></a>
+                <button type="button" class="btn btn--ghost" data-bform-again><svg class="icon icon--refresh" aria-hidden="true" focusable="false"><use href="/olkhon38/assets/img/icons.svg?v=tpk1p6#i-refresh"></use></svg><span>Попробовать ещё раз</span></button>
+      </div>
+    </div>
+  </template>
+</form>
+  </div>
+</template>
+<canvas class="ny-fx" aria-hidden="true"></canvas>
+<canvas class="ny-drift" aria-hidden="true"></canvas>
+<div class="ny-frost" aria-hidden="true">
+  <i class="ny-frost__c ny-frost__c--tl"></i><i class="ny-frost__c ny-frost__c--tr"></i>
+  <i class="ny-frost__c ny-frost__c--bl"></i><i class="ny-frost__c ny-frost__c--br"></i>
+</div>
+
+
+
+<div class="o-toasts" id="o-toasts" role="status" aria-live="polite"></div>
+<script type="application/json" id="o38-data">{"v":"1.0.0","api":"","debug":false,"preview":false,"season":"winter","seasonMode":"auto","tz":"Asia/Irkutsk","now":"2026-12-06T08:41:11+08:00","brand":"ОЛЬХОН38","contacts":{"phone":"+7 950 127-67-07","phoneHref":"tel:+79501276707","phoneLabel":"Юлия","telegram":"https://t.me/olkhon38","messengers":[{"key":"telegram","label":"Написать в Телеграм","url":"https://t.me/olkhon38","icon":"telegram"},{"key":"channel","label":"Наш Телеграм-канал","url":"https://t.me/Olkhon38Baikal","icon":"telegram"}]},"tours":[{"id":"na-baikal","title":"«На Байкал» из Иркутска","season":"winter","price":13000,"priceNote":"с человека","slots":["Выезд в 8:00"]},{"id":"yuzhny-bereg","title":"Южный берег Ольхона","season":"winter","price":5200,"priceNote":"с человека","slots":["10:00–14:00","14:00–18:00"]},{"id":"rassvet-khoboy","title":"Рассвет на мысе Хобой","season":"winter","price":5200,"priceNote":"с человека","slots":["6:00–10:00"]},{"id":"ostrova-malogo-morya","title":"Острова Малого Моря","season":"summer","price":"","priceNote":"","slots":["10:00–15:00","15:00–20:00"]},{"id":"zakat-kharantsy","title":"Закат на островах Харанцы","season":"summer","price":"от 2000","priceNote":"с человека в сборной группе","slots":["19:00–20:30"]},{"id":"khoboy-kater","title":"Мыс Хобой на катере","season":"summer","price":"","priceNote":"","slots":["10:00–14:30","14:30–19:00"]},{"id":"ogoy","title":"Остров Огой","season":"summer","price":"","priceNote":"","slots":["9:00–12:00","12:00–15:00","15:00–18:00"]},{"id":"kombo-khoboy","title":"Хобой на «буханке» и на катере","season":"summer","price":"","priceNote":"","slots":["10:00–18:00"]},{"id":"transfer-mrs","title":"Трансфер на катере из МРС в Хужир","season":"summer","price":"","priceNote":"","slots":[]},{"id":"arenda-katera","title":"Хивус или катер для своей компании","season":"all","price":"","priceNote":"","slots":[]},{"id":"kejtering","title":"Обеды и ужины на берегу","season":"all","price":"","priceNote":"","slots":[]},{"id":"sobytiya","title":"Праздники и свадьбы на острове","season":"all","price":"","priceNote":"","slots":[]}],"metrikaId":"","policyVersion":"2026-12-05","newyear":{"enabled":true,"button_mode":"auto","default_on":false,"greeting":"С наступающим! Праздничный режим включён","snow_density":60,"garland":true,"countdown":true,"fireworks":true,"sound":true,"gift":true,"promo_title":"Зима 2027 уже открыта для записи","promo_text":"Встретьте рассвет на мысе Хобой: чистый лёд, ледяные пещеры Харанцов, скала «Три брата», а потом — рыбный пирог с брусникой и горячий чай с чабрецом. Лучше записаться заранее.","promo_button":"Забронировать рассвет","promo_tour":"rassvet-khoboy"},"effects":{"preloader":true,"cursor":true,"gauge":true,"magnetic":true,"bubbles":true,"grain":true},"page":"404"}</script><script src="/olkhon38/assets/dist/site.js?v=tpkxp8" defer></script>
+</body>
+</html>
