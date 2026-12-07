@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru" data-season="winter" data-season-server="winter">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* До отрисовки: выбранный посетителем сезон (на время визита) и флаг включённого JS. */
+(function (d) {
+  d.classList.add('js');
+  try {
+    var s = sessionStorage.getItem('o38.season');
+    // O38.store сохраняет JSON, старые вкладки могут содержать обычную строку.
+    if (s && s.charAt(0) === '"') s = JSON.parse(s);
+    if (s === 'winter' || s === 'summer') d.setAttribute('data-season', s);
+  } catch (e) {}
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduce-motion');
+  /* Страховка: если скрипты не загрузились, контент не должен остаться невидимым */
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (!window.O38 || !window.O38.ready) d.classList.add('no-reveal'); }, 1500);
+  });
+})(document.documentElement);
+</script>
+<title>Южный берег Ольхона — хивус, Ольхон: 5 200 ₽ с человека — ОЛЬХОН38</title>
+<meta name="description" content="Четыре часа по льду на юг острова: наплески и ледяные пещеры Хоргоя, чистый лёд у Огоя и Ольхонские Ворота.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#062033">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ОЛЬХОН38">
+<meta property="og:title" content="Южный берег Ольхона — хивус, Ольхон: 5 200 ₽ с человека — ОЛЬХОН38">
+<meta property="og:description" content="Четыре часа по льду на юг острова: наплески и ледяные пещеры Хоргоя, чистый лёд у Огоя и Ольхонские Ворота.">
+<meta property="og:url" content="https://etozhejohan.github.io/olkhon38/checkpoint-2/tours/yuzhny-bereg">
+<meta property="og:image" content="https://etozhejohan.github.io/olkhon38/checkpoint-2/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ОЛЬХОН38 — С комфортом по Байкалу">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://etozhejohan.github.io/olkhon38/checkpoint-2/assets/img/og-image.jpg">
+<meta name="twitter:title" content="Южный берег Ольхона — хивус, Ольхон: 5 200 ₽ с человека — ОЛЬХОН38">
+<meta name="twitter:description" content="Четыре часа по льду на юг острова: наплески и ледяные пещеры Хоргоя, чистый лёд у Огоя и Ольхонские Ворота.">
+<link rel="icon" href="/olkhon38/checkpoint-2/assets/img/favicon.svg?v=tpk1pi" type="image/svg+xml">
+<link rel="icon" href="/olkhon38/checkpoint-2/assets/img/favicon-32.png?v=tpk1pi" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/olkhon38/checkpoint-2/assets/img/apple-touch-icon.png?v=tpk1pi">
+<link rel="manifest" href="/olkhon38/checkpoint-2/manifest.webmanifest">
+
+<link rel="preload" href="/olkhon38/checkpoint-2/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/olkhon38/checkpoint-2/assets/fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/olkhon38/checkpoint-2/assets/dist/site.css?v=tpnmmo">
+<script>
+window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
+(function (d, c) {
+  if (!c.available) { d.classList.add('ny-hidden'); return; }
+  d.classList.add('ny-available');
+  if (!c.showButton) d.classList.add('ny-hidden');
+  var on = c.defaultOn;
+  if (c.showButton) {
+    try {
+      var v = localStorage.getItem('o38.newyear');
+      if (v === '1') on = true; else if (v === '0') on = false;
+    } catch (e) {}
+  }
+  if (on) d.classList.add('is-newyear');
+})(document.documentElement, window.O38_NY);
+</script>
+</head>
+<body class="page page--tour">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<section class="cookies" id="cookies" data-cookies data-mode="always" role="dialog" aria-modal="false" aria-labelledby="cookies-title" aria-describedby="cookies-text" hidden>
+  <div class="cookies__card">
+    <div class="cookies__head">
+      <span class="cookies__mark" aria-hidden="true"><svg class="icon icon--shield" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-shield"></use></svg></span>
+      <h2 class="cookies__title" id="cookies-title">Файлы cookie</h2>
+      <button type="button" class="cookies__more" data-cookies-more aria-expanded="false" aria-controls="cookies-details">Настроить</button>
+      <button type="button" class="cookies__x" data-cookies-dismiss aria-label="Закрыть настройки cookie" hidden><svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-close"></use></svg></button>
+    </div>
+    <p class="cookies__text" id="cookies-text">Сайт использует файлы cookie. Необходимые нужны для работы, аналитические (Яндекс Метрика) включаем только с вашего согласия. Подробнее — в <a class="link" href="/olkhon38/checkpoint-2/cookies/">политике cookie</a>.</p>
+    <div class="cookies__details" id="cookies-details" hidden>
+      <label class="check cookies__opt">
+        <input class="check__input" type="checkbox" checked disabled>
+        <span class="check__box" aria-hidden="true"><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-check"></use></svg></span>
+        <span class="check__text"><b>Необходимые</b><span>Запоминают ваш выбор и нужны для работы сайта. Отключить нельзя.</span></span>
+      </label>
+      <label class="check cookies__opt">
+        <input class="check__input" type="checkbox" data-cookies-analytics>
+        <span class="check__box" aria-hidden="true"><svg class="icon icon--check" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-check"></use></svg></span>
+        <span class="check__text"><b>Аналитические</b><span>Яндекс Метрика: обезличенная статистика посещений, чтобы делать сайт удобнее.</span></span>
+      </label>
+    </div>
+    <div class="cookies__actions">
+      <button type="button" class="btn btn--light btn--sm" data-cookies-accept>Принять все</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-cookies-necessary>Только необходимые</button>
+      <button type="button" class="btn btn--light btn--sm" data-cookies-save hidden>Сохранить выбор</button>
+    </div>
+  </div>
+</section>
+<header class="header site-header header--solid is-scrolled" id="site-header" data-header>
+  <div class="header__bg" aria-hidden="true"></div>
+  <div class="header__inner wrap wrap--wide">
+    <a class="header__logo" href="/olkhon38/checkpoint-2/" aria-label="ОЛЬХОН38 — на главную" style="--d:0">
+      <svg class="icon icon--logo header__mark" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-logo"></use></svg>      <span class="header__brand">ОЛЬХОН<span class="header__brand-num">38</span></span>
+    </a>
+
+        <nav class="header__nav" aria-label="Основное меню" style="--d:1">
+      <ul class="header__menu">
+                <li><a class="header__link" href="/olkhon38/checkpoint-2/#tours" data-target="tours" data-nav-link>Экскурсии</a></li>
+                <li><a class="header__link" href="/olkhon38/checkpoint-2/#routes" data-target="routes" data-nav-link>Маршруты</a></li>
+                <li><a class="header__link" href="/olkhon38/checkpoint-2/#gallery" data-target="gallery" data-nav-link>Галерея</a></li>
+                <li><a class="header__link" href="/olkhon38/checkpoint-2/#reviews" data-target="reviews" data-nav-link>Отзывы</a></li>
+                <li><a class="header__link" href="/olkhon38/checkpoint-2/#howto" data-target="howto" data-nav-link>Как добраться</a></li>
+                <li><a class="header__link" href="/olkhon38/checkpoint-2/#contacts" data-target="contacts" data-nav-link>Контакты</a></li>
+              </ul>
+      <span class="header__puck" aria-hidden="true"></span>
+    </nav>
+    
+    <div class="header__tools" style="--d:2">
+      <div class="header-season header__season" role="group" aria-label="Сезон на сайте"><span class="header-season__thumb" aria-hidden="true"></span><button type="button" class="header-season__btn header-season__btn--winter" data-season-set="winter" aria-pressed="true"><svg class="icon icon--snowflake header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-snowflake"></use></svg><span class="header-season__label">Зима</span></button><button type="button" class="header-season__btn header-season__btn--summer" data-season-set="summer" aria-pressed="false"><svg class="icon icon--sun header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-sun"></use></svg><span class="header-season__label">Лето</span></button></div>
+            <button type="button" class="header__ny" data-newyear-toggle aria-pressed="false" aria-label="Новогодний режим">
+        <svg class="icon icon--tree header__ny-icon" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-tree"></use></svg>        <span class="header__tip" aria-hidden="true">Новогодний режим</span>
+      </button>
+      
+            <a class="header__phone tnum" href="tel:+79501276707" aria-label="Позвонить — Юлия: +7 950 127-67-07">
+        <svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg><span>+7 950 127-67-07</span>
+      </a>
+      
+      <button type="button" class="btn btn--primary btn--sm header__cta js-header-book" data-book="">Забронировать</button>
+
+      <button type="button" class="header__burger" aria-controls="header-drawer" aria-expanded="false" aria-label="Открыть меню">
+        <span class="header__burger-line"></span><span class="header__burger-line"></span><span class="header__burger-line"></span>
+      </button>
+    </div>
+  </div>
+  <div class="header__progress" aria-hidden="true"><span></span></div>
+</header>
+
+<div class="header-drawer" id="header-drawer" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <svg class="header-drawer__cracks" viewBox="0 0 400 900" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M400 40 L332 92 L318 160 L262 214 L250 300 L196 352 L188 452 L130 520"/>
+    <path pathLength="1" d="M318 160 L372 236 L360 318 L398 380"/>
+    <path pathLength="1" d="M262 214 L190 230 L128 196 L60 238 L0 222"/>
+    <path pathLength="1" d="M250 300 L300 372 L286 468 L338 560 L330 660"/>
+    <path pathLength="1" d="M196 352 L120 384 L84 470 L20 512"/>
+    <path pathLength="1" d="M188 452 L230 560 L196 640 L214 760 L168 900"/>
+  </svg>
+
+  <nav class="header-drawer__nav" aria-label="Меню">
+    <ul class="header-drawer__menu">
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/checkpoint-2/#tours" data-target="tours" data-drawer-link style="--i:0">
+          <span>Экскурсии</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/checkpoint-2/#routes" data-target="routes" data-drawer-link style="--i:1">
+          <span>Маршруты</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/checkpoint-2/#gallery" data-target="gallery" data-drawer-link style="--i:2">
+          <span>Галерея</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/checkpoint-2/#reviews" data-target="reviews" data-drawer-link style="--i:3">
+          <span>Отзывы</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/checkpoint-2/#howto" data-target="howto" data-drawer-link style="--i:4">
+          <span>Как добраться</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+            <li>
+        <a class="header-drawer__link" href="/olkhon38/checkpoint-2/#contacts" data-target="contacts" data-drawer-link style="--i:5">
+          <span>Контакты</span><svg class="icon icon--arrow-right header-drawer__arrow" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-right"></use></svg>        </a>
+      </li>
+          </ul>
+  </nav>
+
+  <div class="header-drawer__foot">
+        <div class="header-drawer__phones">
+            <a class="header-drawer__phone" href="tel:+79501276707">
+        <span class="header-drawer__phone-label">Юлия</span>        <span class="header-drawer__phone-num tnum">+7 950 127-67-07</span>
+      </a>
+            <a class="header-drawer__phone" href="tel:+79500707390">
+        <span class="header-drawer__phone-label">Надежда, рабочий</span>        <span class="header-drawer__phone-num tnum">+7 950 070-73-90</span>
+      </a>
+          </div>
+    
+        <div class="header-drawer__messengers">
+            <a class="btn btn--ice btn--sm header-drawer__msg" href="https://t.me/olkhon38" target="_blank" rel="noopener" aria-label="Написать в Телеграм">
+        <svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Телеграм</span>
+      </a>
+            <a class="btn btn--ice btn--sm header-drawer__msg" href="https://t.me/Olkhon38Baikal" target="_blank" rel="noopener" aria-label="Наш Телеграм-канал">
+        <svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Наш канал</span>
+      </a>
+          </div>
+    
+        <div class="header-drawer__row">
+      <div class="header-season header-season--lg" role="group" aria-label="Сезон на сайте"><span class="header-season__thumb" aria-hidden="true"></span><button type="button" class="header-season__btn header-season__btn--winter" data-season-set="winter" aria-pressed="true"><svg class="icon icon--snowflake header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-snowflake"></use></svg><span class="header-season__label">Зима</span></button><button type="button" class="header-season__btn header-season__btn--summer" data-season-set="summer" aria-pressed="false"><svg class="icon icon--sun header-season__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-sun"></use></svg><span class="header-season__label">Лето</span></button></div>            <button type="button" class="header-drawer__ny" data-newyear-toggle aria-pressed="false" aria-label="Новогодний режим">
+        <svg class="icon icon--tree" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-tree"></use></svg><span>Новый год</span><span class="header-drawer__ny-dot" aria-hidden="true"></span>
+      </button>
+          </div>
+    
+    <button type="button" class="btn btn--primary btn--lg btn--block header-drawer__cta js-header-book" data-book="">Забронировать</button>
+  </div>
+</div>
+<main id="main" class="main" tabindex="-1">
+</main>
+<footer class="footer surface-abyss" id="footer" data-footer>
+  <div class="footer__bubbles" aria-hidden="true">
+    <span class="footer__bubble" style="--x:52.5%;--s:9px;--d:16.9s;--delay:-7.5s;--sw:2.5s;--o:0.58"></span>
+    <span class="footer__bubble" style="--x:56.2%;--s:7px;--d:12.5s;--delay:-5.3s;--sw:3.2s;--o:0.49"></span>
+    <span class="footer__bubble" style="--x:17.2%;--s:15px;--d:18.3s;--delay:-2.8s;--sw:3.7s;--o:0.87"></span>
+    <span class="footer__bubble" style="--x:93.6%;--s:12px;--d:12.7s;--delay:-11.5s;--sw:4.1s;--o:0.60"></span>
+    <span class="footer__bubble" style="--x:90.5%;--s:11px;--d:14.5s;--delay:-0.7s;--sw:4.0s;--o:0.60"></span>
+    <span class="footer__bubble" style="--x:79.1%;--s:5px;--d:16.2s;--delay:-11.6s;--sw:4.1s;--o:0.64"></span>
+    <span class="footer__bubble" style="--x:71.0%;--s:13px;--d:22.1s;--delay:-11.5s;--sw:3.1s;--o:0.53"></span>
+    <span class="footer__bubble" style="--x:28.2%;--s:14px;--d:19.4s;--delay:-7.5s;--sw:3.3s;--o:0.38"></span>
+    <span class="footer__bubble" style="--x:34.2%;--s:14px;--d:22.9s;--delay:-8.4s;--sw:3.2s;--o:0.83"></span>
+    <span class="footer__bubble" style="--x:62.5%;--s:10px;--d:18.7s;--delay:-13.2s;--sw:3.4s;--o:0.74"></span>
+    <span class="footer__bubble" style="--x:9.0%;--s:5px;--d:18.5s;--delay:-5.0s;--sw:3.4s;--o:0.49"></span>
+    <span class="footer__bubble" style="--x:73.3%;--s:5px;--d:16.5s;--delay:-14.4s;--sw:4.2s;--o:0.50"></span>
+    <span class="footer__bubble" style="--x:10.8%;--s:10px;--d:15.4s;--delay:-0.7s;--sw:4.6s;--o:0.73"></span>
+    <span class="footer__bubble" style="--x:18.7%;--s:8px;--d:17.2s;--delay:-13.3s;--sw:3.3s;--o:0.87"></span>
+    <span class="footer__bubble" style="--x:54.3%;--s:12px;--d:21.2s;--delay:-15.8s;--sw:3.9s;--o:0.47"></span>
+    <span class="footer__bubble" style="--x:87.0%;--s:13px;--d:13.4s;--delay:-20.5s;--sw:2.9s;--o:0.85"></span>
+  </div>
+  <svg class="footer__seabed" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 92 C 180 70 330 112 520 92 S 860 68 1040 94 S 1300 116 1440 88"/>
+    <path d="M0 118 C 210 100 380 136 590 116 S 950 98 1150 120 S 1360 132 1440 112"/>
+    <path d="M0 142 C 250 128 440 152 660 140 S 1030 126 1250 144 S 1400 150 1440 138"/>
+  </svg>
+
+  <div class="wrap footer__wrap">
+    <div class="footer__depth" data-reveal="fade">
+      <p class="footer__depth-num num-thin">
+        <span class="footer__depth-digits">1642</span><span class="footer__depth-unit">м</span>
+      </p>
+      <p class="footer__depth-text">Вы на самом дне. Глубже Байкала озёр на Земле нет — пора всплывать и выбирать экскурсию.</p>
+      <button type="button" class="footer__surface" data-surface>
+        <span class="footer__surface-orb" aria-hidden="true">
+          <svg class="icon icon--arrow-up" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-up"></use></svg>          <i class="footer__surface-bubble"></i><i class="footer__surface-bubble"></i><i class="footer__surface-bubble"></i>
+        </span>
+        <span class="footer__surface-text">Всплыть наверх</span>
+      </button>
+    </div>
+
+    <div class="footer__grid" style="--cols:2">
+      <div class="footer__brand">
+        <a class="footer__logo" href="/olkhon38/checkpoint-2/" aria-label="ОЛЬХОН38, на главную">
+          <span class="footer__logo-mark"><svg class="icon icon--logo" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-logo"></use></svg></span>
+          <span class="footer__logo-word">ОЛЬХОН38</span>
+        </a>
+        <p class="footer__tagline">С комфортом по Байкалу</p>
+        <p class="footer__about">Экскурсии на хивусе и катере по острову Ольхон и Малому Морю. Без посредников: мы местные, родились и выросли здесь.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Байкал с нами">
+        <h2 class="footer__title">Байкал с нами</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#tours">Экскурсии</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#routes">Карта маршрутов</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#baikal">Глубина Байкала</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#gallery">Галерея</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#video">Истории</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Гостям">
+        <h2 class="footer__title">Гостям</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#reviews">Отзывы</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#howto">Как добраться</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#safety">Безопасность на льду</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#faq">Вопросы и ответы</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/#booking">Как забронировать</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col footer__contacts" id="footer-contacts">
+        <h2 class="footer__title">Связаться</h2>
+        <ul class="footer__phones">
+          <li>
+            <a class="footer__phone tnum" href="tel:+79501276707">+7 950 127-67-07</a>
+            <span class="footer__phone-label">Юлия</span>
+          </li>
+          <li>
+            <a class="footer__phone tnum" href="tel:+79500707390">+7 950 070-73-90</a>
+            <span class="footer__phone-label">Надежда, рабочий</span>
+          </li>
+        </ul>
+        <ul class="footer__msgs">
+          <li><a class="footer__msg footer__msg--telegram" href="https://t.me/olkhon38" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Написать в Телеграм</span></a></li>
+          <li><a class="footer__msg footer__msg--channel" href="https://t.me/Olkhon38Baikal" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Наш Телеграм-канал</span></a></li>
+        </ul>
+        <p class="footer__line"><svg class="icon icon--map-pin" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-map-pin"></use></svg><span>Иркутская область, остров Ольхон, посёлок Хужир<br><a class="footer__link footer__map" href="https://yandex.ru/maps/?text=%D0%A5%D1%83%D0%B6%D0%B8%D1%80%2C%20%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%20%D0%9E%D0%BB%D1%8C%D1%85%D0%BE%D0%BD" target="_blank" rel="noopener">Открыть на карте</a></span></p>
+        <p class="footer__line"><svg class="icon icon--clock" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-clock"></use></svg><span>Ежедневно, по предварительной записи</span></p>
+      </div>
+
+      <nav class="footer__col footer__docs" aria-label="Документы">
+        <h2 class="footer__title">Документы</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/privacy/">Политика обработки персональных данных</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/consent/">Согласие на обработку персональных данных</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/consent-publication/">Согласие на публикацию отзыва</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/cookies/">Политика cookie</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/terms/">Условия бронирования</a></li>
+          <li><a class="footer__link" href="/olkhon38/checkpoint-2/requisites/">Реквизиты</a></li>
+          <li><button type="button" class="footer__link footer__cookie-btn" data-cookies-open>Настройки cookie</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__legal">
+      <p class="footer__req"><a class="footer__link" href="/olkhon38/checkpoint-2/requisites/">Реквизиты можно получить у организатора</a></p>
+      <p class="footer__disclaimer">Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Точные даты, время и стоимость подтверждаем при бронировании.</p>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 ОЛЬХОН38</p>
+        <p class="footer__credits">
+          <a class="footer__link" href="https://blackpromt.ru" target="_blank" rel="noopener">Сайт сделан в BlackPromt</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="fab" data-fab aria-label="Связаться с нами">
+  <ul class="fab__menu" id="fab-menu" aria-label="Способы связи">
+    <li class="fab__item" style="--i:0;--a:196deg">
+      <a class="fab__link fab__link--telegram" href="https://t.me/olkhon38" target="_blank" rel="noopener">
+        <span class="fab__icon"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg></span>
+        <span class="fab__label"><b>Написать в Телеграм</b><small class="tnum">@olkhon38</small></span>
+      </a>
+    </li>
+    <li class="fab__item" style="--i:1;--a:252deg">
+      <a class="fab__link fab__link--phone" href="tel:+79501276707">
+        <span class="fab__icon"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg></span>
+        <span class="fab__label"><b>Позвонить</b><small class="tnum">+7 950 127-67-07, Юлия</small></span>
+      </a>
+    </li>
+  </ul>
+  <button type="button" class="fab__btn" aria-expanded="false" aria-controls="fab-menu" aria-label="Связаться с нами">
+    <span class="fab__pulse" aria-hidden="true"></span>
+    <span class="fab__glyph fab__glyph--a" aria-hidden="true"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg></span>
+    <span class="fab__glyph fab__glyph--b" aria-hidden="true"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg></span>
+    <span class="fab__glyph fab__glyph--x" aria-hidden="true"><svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-close"></use></svg></span>
+  </button>
+  <div class="fab__hint" role="status" hidden>
+    <span class="fab__hint-text">Есть вопрос по маршруту? Напишите нам</span>
+    <button type="button" class="fab__hint-close" aria-label="Скрыть подсказку"><svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-close"></use></svg></button>
+  </div>
+</nav>
+
+<button type="button" class="totop" data-totop aria-label="Вернуться наверх">
+  <svg class="totop__ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <circle class="totop__track" cx="24" cy="24" r="21"/>
+    <circle class="totop__bar" cx="24" cy="24" r="21" pathLength="100"/>
+  </svg>
+  <svg class="icon icon--arrow-up totop__icon" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-arrow-up"></use></svg></button>
+
+<nav class="mbar" data-mbar aria-label="Быстрая связь">
+  <a class="mbar__act" href="tel:+79501276707"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg><span>Позвонить</span></a>
+  <a class="mbar__act" href="https://t.me/olkhon38" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Телеграм</span></a>
+  <a class="btn btn--primary mbar__book" href="/olkhon38/checkpoint-2/#booking" data-book=""><svg class="icon icon--ticket" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-ticket"></use></svg><span>Забронировать</span></a>
+</nav>
+<template id="booking-modal-tpl">
+  <div class="bmodal">
+    <span class="bmodal__frost" aria-hidden="true"></span>
+        <div class="bform bform--modal" data-direct-booking>
+      <div class="bform__head">
+        <span class="bform__mark" aria-hidden="true"><svg class="icon icon--ticket" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-ticket"></use></svg></span>
+        <h3 class="bform__title">Бронирование напрямую</h3>
+        <p class="bform__lead">Напишите или позвоните нам. Подскажем, какие даты свободны, и поможем выбрать экскурсию.</p>
+      </div>
+      <div class="bticket__actions">
+                <a class="btn btn--primary" href="https://t.me/olkhon38" target="_blank" rel="noopener"><svg class="icon icon--telegram" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-telegram"></use></svg><span>Написать в Телеграм</span></a>
+                        <a class="btn btn--ghost" href="tel:+79501276707"><svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-phone"></use></svg><span>+7 950 127-67-07</span></a>
+                      </div>
+    </div>
+      </div>
+</template>
+<canvas class="ny-fx" aria-hidden="true"></canvas>
+<canvas class="ny-drift" aria-hidden="true"></canvas>
+<div class="ny-frost" aria-hidden="true">
+  <i class="ny-frost__c ny-frost__c--tl"></i><i class="ny-frost__c ny-frost__c--tr"></i>
+  <i class="ny-frost__c ny-frost__c--bl"></i><i class="ny-frost__c ny-frost__c--br"></i>
+</div>
+
+
+
+<div class="o-toasts" id="o-toasts" role="status" aria-live="polite"></div>
+<script type="application/json" id="o38-data">{"v":"1.0.0","api":"/olkhon38/checkpoint-2/api/","debug":false,"preview":false,"season":"winter","seasonMode":"auto","tz":"Asia/Irkutsk","now":"2026-12-08T06:51:01+08:00","brand":"ОЛЬХОН38","contacts":{"phone":"+7 950 127-67-07","phoneHref":"tel:+79501276707","phoneLabel":"Юлия","telegram":"https://t.me/olkhon38","telegramHandle":"@olkhon38","telegramApp":"tg://resolve?domain=olkhon38","messengers":[{"key":"telegram","label":"Написать в Телеграм","url":"https://t.me/olkhon38","icon":"telegram","handle":"@olkhon38","app":"tg://resolve?domain=olkhon38"},{"key":"channel","label":"Наш Телеграм-канал","url":"https://t.me/Olkhon38Baikal","icon":"telegram","handle":"@Olkhon38Baikal","app":"tg://resolve?domain=Olkhon38Baikal"}],"channels":[{"key":"phone","label":"Позвонить","short":"Позвонить","url":"tel:+79501276707","icon":"phone","handle":"+7 950 127-67-07","app":"","ext":false},{"key":"sms","label":"Написать СМС","short":"СМС","url":"sms:+79501276707?\u0026body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D1%8E.","icon":"message","handle":"+7 950 127-67-07","app":"","ext":false},{"key":"telegram","label":"Написать в Телеграм","url":"https://t.me/olkhon38","icon":"telegram","handle":"@olkhon38","app":"tg://resolve?domain=olkhon38","short":"Телеграм","ext":true}]},"submissions":false,"tours":[{"id":"na-baikal","url":"/olkhon38/checkpoint-2/tours/na-baikal","title":"«На Байкал» из Иркутска","season":"winter","price":13000,"priceNote":"с человека","slots":["Выезд в 8:00"]},{"id":"yuzhny-bereg","url":"/olkhon38/checkpoint-2/tours/yuzhny-bereg","title":"Южный берег Ольхона","season":"winter","price":5200,"priceNote":"с человека","slots":["10:00–14:00","14:00–18:00"]},{"id":"rassvet-khoboy","url":"/olkhon38/checkpoint-2/tours/rassvet-khoboy","title":"Рассвет на мысе Хобой","season":"winter","price":5200,"priceNote":"с человека","slots":["6:00–10:00"]},{"id":"ostrova-malogo-morya","url":"/olkhon38/checkpoint-2/tours/ostrova-malogo-morya","title":"Острова Малого Моря","season":"summer","price":"","priceNote":"","slots":["10:00–15:00","15:00–20:00"]},{"id":"zakat-kharantsy","url":"/olkhon38/checkpoint-2/tours/zakat-kharantsy","title":"Закат на островах Харанцы","season":"summer","price":"от 2000","priceNote":"с человека в сборной группе","slots":["19:00–20:30"]},{"id":"khoboy-kater","url":"/olkhon38/checkpoint-2/tours/khoboy-kater","title":"Мыс Хобой на катере","season":"summer","price":"","priceNote":"","slots":["10:00–14:30","14:30–19:00"]},{"id":"ogoy","url":"/olkhon38/checkpoint-2/tours/ogoy","title":"Остров Огой","season":"summer","price":"","priceNote":"","slots":["9:00–12:00","12:00–15:00","15:00–18:00"]},{"id":"kombo-khoboy","url":"/olkhon38/checkpoint-2/tours/kombo-khoboy","title":"Хобой на «буханке» и на катере","season":"summer","price":"","priceNote":"","slots":["10:00–18:00"]},{"id":"transfer-mrs","url":"/olkhon38/checkpoint-2/tours/transfer-mrs","title":"Трансфер на катере из МРС в Хужир","season":"summer","price":"","priceNote":"","slots":[]},{"id":"arenda-katera","url":"/olkhon38/checkpoint-2/tours/arenda-katera","title":"Хивус или катер для своей компании","season":"all","price":"","priceNote":"","slots":[]},{"id":"kejtering","url":"/olkhon38/checkpoint-2/tours/kejtering","title":"Обеды и ужины на берегу","season":"all","price":"","priceNote":"","slots":[]},{"id":"sobytiya","url":"/olkhon38/checkpoint-2/tours/sobytiya","title":"Праздники и свадьбы на острове","season":"all","price":"","priceNote":"","slots":[]}],"metrikaId":"","policyVersion":"2026-12-05","newyear":{"enabled":true,"button_mode":"auto","default_on":false,"greeting":"С наступающим! Праздничный режим включён","snow_density":60,"garland":true,"countdown":true,"fireworks":true,"sound":true,"gift":true,"promo_title":"Зима 2027 уже открыта для записи","promo_text":"Встретьте рассвет на мысе Хобой: чистый лёд, ледяные пещеры Харанцов, скала «Три брата», а потом — рыбный пирог с брусникой и горячий чай с чабрецом. Лучше записаться заранее.","promo_button":"Забронировать рассвет","promo_tour":"rassvet-khoboy"},"effects":{"preloader":true,"cursor":true,"gauge":true,"magnetic":true,"bubbles":true,"grain":true},"page":"tour"}</script><script src="/olkhon38/checkpoint-2/assets/dist/site.js?v=tpnmmo" defer></script>
+</body>
+</html>
