@@ -47,9 +47,9 @@
 <link rel="apple-touch-icon" href="/olkhon38/checkpoint-2/assets/img/apple-touch-icon.png?v=tpk1pi">
 <link rel="manifest" href="/olkhon38/checkpoint-2/manifest.webmanifest">
 
-<link rel="preload" href="/olkhon38/checkpoint-2/assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/olkhon38/checkpoint-2/assets/fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/olkhon38/checkpoint-2/assets/dist/site.css?v=tppbsr">
+<link rel="preload" href="/olkhon38/checkpoint-2/assets/fonts/bitter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/olkhon38/checkpoint-2/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/olkhon38/checkpoint-2/assets/dist/site.css?v=tppuml">
 <script>
 window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
 (function (d, c) {
@@ -66,6 +66,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
   if (on) d.classList.add('is-newyear');
 })(document.documentElement, window.O38_NY);
 </script>
+<script src="/olkhon38/checkpoint-2/assets/dist/site.js?v=tppuml" defer></script>
 </head>
 <body class="page page--home">
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -262,6 +263,93 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
           </div>
   </div>
 </section>
+<script>
+(function (d) {
+  var sec = d.querySelector('.sec--hero');
+  if (!sec) return;
+  var titles = sec.querySelectorAll('.hero__t');
+  var shown = false, resizeTimer, edgeTimer;
+  function visible() {
+    for (var i = 0; i < titles.length; i++) {
+      if (titles[i].offsetParent !== null) return titles[i];
+    }
+  }
+  function span(cls, text) {
+    var el = d.createElement('span');
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+  // Сохраняем естественные переносы браузера и неразрывные пробелы.
+  function split(el) {
+    var text = el.textContent.trim();
+    el.textContent = '';
+    text.split(/ +/).forEach(function (word, i) {
+      if (i) el.appendChild(d.createTextNode(' '));
+      el.appendChild(span('hero__w', word));
+    });
+    var lines = [], top;
+    Array.prototype.forEach.call(el.children, function (word) {
+      var y = word.offsetTop;
+      if (!lines.length || Math.abs(y - top) >= 4) {
+        lines.push([]);
+        top = y;
+      }
+      lines[lines.length - 1].push(word.textContent);
+    });
+    el.textContent = '';
+    lines.forEach(function (words, i) {
+      var line = span('hero__line', '');
+      line.style.setProperty('--i', i);
+      line.appendChild(span('hero__line-in', words.join(' ')));
+      if (i) el.appendChild(d.createTextNode(' '));
+      el.appendChild(line);
+    });
+  }
+  function show() {
+    var title = visible();
+    sec.classList.add('hero--split', 'hero--revealed');
+    if (!title) return;
+    shown = true;
+    titles.forEach(function (item) { item.classList.remove('is-shown', 'is-animating'); });
+    split(title);
+    void title.offsetWidth;
+    title.classList.add('is-shown', 'is-animating');
+    clearTimeout(edgeTimer);
+    edgeTimer = setTimeout(function () { title.classList.remove('is-animating'); }, 2400);
+  }
+  if (d.documentElement.classList.contains('reduce-motion')) {
+    sec.classList.add('hero--split', 'hero--revealed');
+    return;
+  }
+  function reflow() {
+    var title = visible();
+    if (shown && title) split(title);
+  }
+  d.addEventListener('o38:season:change', function () {
+    sec.classList.remove('hero--swap');
+    void sec.offsetWidth;
+    sec.classList.add('hero--swap');
+    show();
+  });
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(reflow, 150);
+  });
+  // Ждём только шрифт заголовка. При медленной сети показываем текст сразу
+  // после короткой паузы и уточняем переносы, когда Bitter станет доступен.
+  function start() { if (!shown) show(); }
+  if (d.fonts && d.fonts.load) {
+    var timeout = setTimeout(start, 350);
+    d.fonts.load('800 40px "Bitter"', 'Байкал').then(function () {
+      clearTimeout(timeout);
+      if (shown) reflow(); else show();
+    }, start);
+  } else {
+    start();
+  }
+})(document);
+</script>
 <section class="sec sec--ticker surface-light" id="ticker" data-section="ticker" data-edge="ice" aria-label="Места и впечатления">
   <p class="visually-hidden">
           Куда мы возим: Мыс Хобой, Огой, Харанцы, Хоргой, Замогой, Скала Шаманка, Три брата, Кобылья Голова, Ольхонские Ворота, Малое Море, Остров Баклань, Хужир.
@@ -413,7 +501,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/na-baikal/" data-cursor="Подробнее" aria-label="Коньки включены. Подробнее о туре ««На Байкал» из Иркутска»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir.webp 1280w" sizes="(max-width: 1099px) 100vw, 40vw" width="1280" height="960" alt="Гости на льду Байкала у надписи «Байкал, Хужир», выведенной на льду" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-ldu-baikal-khuzhir.webp 1280w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1280" height="960" alt="Гости на льду Байкала у надписи «Байкал, Хужир», выведенной на льду" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Коньки включены</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--hovercraft" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-hovercraft"></use></svg><span>Хивус, выезд из Иркутска</span></p>
@@ -452,7 +540,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/yuzhny-bereg/" data-cursor="Подробнее" aria-label="Наплески и пещеры. Подробнее о туре «Южный берег Ольхона»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/napleski-kobylya-golova.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/napleski-kobylya-golova-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/napleski-kobylya-golova.webp 800w" sizes="(max-width: 1099px) 100vw, 40vw" width="800" height="601" alt="Ледяные наплески у мыса Кобылья Голова на юге Ольхона" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/napleski-kobylya-golova.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/napleski-kobylya-golova-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/napleski-kobylya-golova.webp 800w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="800" height="601" alt="Ледяные наплески у мыса Кобылья Голова на юге Ольхона" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Наплески и пещеры</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--hovercraft" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-hovercraft"></use></svg><span>Хивус</span></p>
@@ -492,7 +580,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/rassvet-khoboy/" data-cursor="Подробнее" aria-label="С пирогом и чаем. Подробнее о туре «Рассвет на мысе Хобой»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet.webp 1280w" sizes="(max-width: 1099px) 100vw, 40vw" width="1280" height="960" alt="Хивус и гости на зеркальном льду Малого Моря в лучах рассвета" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/hivus-na-zerkalnom-ldu-rassvet.webp 1280w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1280" height="960" alt="Хивус и гости на зеркальном льду Малого Моря в лучах рассвета" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">С пирогом и чаем</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--hovercraft" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-hovercraft"></use></svg><span>Хивус</span></p>
@@ -535,7 +623,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/ostrova-malogo-morya/" data-cursor="Подробнее" aria-label="Нерпы. Подробнее о туре «Острова Малого Моря»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more.webp 1200w" sizes="(max-width: 1099px) 100vw, 40vw" width="1200" height="1600" alt="Скала с колонией бакланов в Малом Море, Байкал" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/skala-s-baklanami-maloe-more.webp 1200w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1200" height="1600" alt="Скала с колонией бакланов в Малом Море, Байкал" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Нерпы</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--boat" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-boat"></use></svg><span>Катер</span></p>
@@ -575,7 +663,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/zakat-kharantsy/" data-cursor="Подробнее" aria-label="Закат. Подробнее о туре «Закат на островах Харанцы»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal.webp 1198w" sizes="(max-width: 1099px) 100vw, 40vw" width="1198" height="1600" alt="Гости машут с носа катера на Малом Море, Байкал" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/gosti-na-katere-baikal.webp 1198w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1198" height="1600" alt="Гости машут с носа катера на Малом Море, Байкал" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Закат</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--boat" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-boat"></use></svg><span>Катер</span></p>
@@ -613,7 +701,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/khoboy-kater/" data-cursor="Подробнее" aria-label="Север Ольхона. Подробнее о туре «Мыс Хобой на катере»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera.webp 1200w" sizes="(max-width: 1099px) 100vw, 40vw" width="1200" height="1600" alt="Скалистый берег Ольхона и бирюзовая вода — вид с борта катера" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/skalisty-bereg-olkhona-s-katera.webp 1200w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1200" height="1600" alt="Скалистый берег Ольхона и бирюзовая вода — вид с борта катера" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Север Ольхона</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--boat" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-boat"></use></svg><span>Катер</span></p>
@@ -651,7 +739,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/ogoy/" data-cursor="Подробнее" aria-label="Группы до 14 человек. Подробнее о туре «Остров Огой»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy.webp 1200w" sizes="(max-width: 1099px) 100vw, 40vw" width="1200" height="1600" alt="Ступа Просветления на острове Огой, Байкал" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/stupa-prosvetleniya-ogoy.webp 1200w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1200" height="1600" alt="Ступа Просветления на острове Огой, Байкал" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Группы до 14 человек</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--boat" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-boat"></use></svg><span>Катер</span></p>
@@ -690,7 +778,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/kombo-khoboy/" data-cursor="Подробнее" aria-label="Суша и вода. Подробнее о туре «Хобой на «буханке» и на катере»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/kater-u-prichala.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/kater-u-prichala-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/kater-u-prichala.webp 900w" sizes="(max-width: 1099px) 100vw, 40vw" width="900" height="1600" alt="Катер у причала на песчаном берегу Малого Моря, Байкал" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/kater-u-prichala.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/kater-u-prichala-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/kater-u-prichala.webp 900w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="900" height="1600" alt="Катер у причала на песчаном берегу Малого Моря, Байкал" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Суша и вода</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--car" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-car"></use></svg><span>УАЗ и катер</span></p>
@@ -727,7 +815,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/transfer-mrs/" data-cursor="Подробнее" aria-label="Без очереди на паром. Подробнее о туре «Трансфер на катере из МРС в Хужир»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/sapy-i-kater-u-prichala.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/sapy-i-kater-u-prichala-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/sapy-i-kater-u-prichala.webp 734w" sizes="(max-width: 1099px) 100vw, 40vw" width="734" height="872" alt="Сапборды на галечном берегу и катер у причала, Малое Море" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/sapy-i-kater-u-prichala.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/sapy-i-kater-u-prichala-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/sapy-i-kater-u-prichala.webp 734w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="734" height="872" alt="Сапборды на галечном берегу и катер у причала, Малое Море" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Без очереди на паром</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--boat" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-boat"></use></svg><span>Катер</span></p>
@@ -763,7 +851,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/arenda-katera/" data-cursor="Подробнее" aria-label="Для групп. Подробнее о туре «Хивус или катер для своей компании»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale.webp 1024w" sizes="(max-width: 1099px) 100vw, 40vw" width="1024" height="1280" alt="Гости в ярких зимних костюмах на льду Байкала" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/gosti-zimoy-na-baikale.webp 1024w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1024" height="1280" alt="Гости в ярких зимних костюмах на льду Байкала" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Для групп</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--hovercraft" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-hovercraft"></use></svg><span>Хивус зимой, катер летом</span></p>
@@ -792,7 +880,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/kejtering/" data-cursor="Подробнее" aria-label="Кейтеринг. Подробнее о туре «Обеды и ужины на берегу»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala.webp 1200w" sizes="(max-width: 1099px) 100vw, 40vw" width="1200" height="1600" alt="Сервированный стол под открытым небом на Ольхоне: хрусталь, свечи и белая скатерть" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/servirovka-stola-na-beregu-baikala.webp 1200w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1200" height="1600" alt="Сервированный стол под открытым небом на Ольхоне: хрусталь, свечи и белая скатерть" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Кейтеринг</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--cup" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-cup"></use></svg><span>Обеды на берегу</span></p>
@@ -820,7 +908,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
                   <div class="tours__main">
                     <a class="tours__media" href="/olkhon38/checkpoint-2/tours/sobytiya/" data-cursor="Подробнее" aria-label="Особый повод. Подробнее о туре «Праздники и свадьбы на острове»">
                       <span class="tours__media-frame" data-reveal="defrost">
-                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone.webp 1200w" sizes="(max-width: 1099px) 100vw, 40vw" width="1200" height="1600" alt="Свадебная церемония на берегу Байкала: молодожёны и ведущая у композиций из пампасной травы, остров Ольхон" loading="lazy" decoding="async">                      </span>
+                        <img class="media tours__img" src="/olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone.webp" srcset="/olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone-480.webp 480w, /olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone-900.webp 900w, /olkhon38/checkpoint-2/assets/img/photos/svadba-na-olkhone.webp 1200w" sizes="auto, (max-width: 639px) 100vw, (max-width: 1099px) 68vw, 400px" width="1200" height="1600" alt="Свадебная церемония на берегу Байкала: молодожёны и ведущая у композиций из пампасной травы, остров Ольхон" loading="lazy" decoding="async">                      </span>
                       <span class="tours__badge">Особый повод</span>                    </a>
                     <div class="tours__body">
                                               <p class="tours__vehicle"><svg class="icon icon--hovercraft" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-hovercraft"></use></svg><span>Хивус или катер</span></p>
@@ -2346,7 +2434,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
         <figure class="videos__featured">
       <div class="videos__screen videos__screen--video" data-reveal="defrost">
                 <div class="videos__player" data-videos-player tabindex="0" role="group" aria-label="Видео: Хивус на Малом Море">
-          <video class="videos__video" aria-label="Хивус идёт по льду Малого Моря на фоне заснеженных гор — съёмка с воздуха" playsinline preload="none" controls poster="/olkhon38/checkpoint-2/assets/video/hivus-nad-ldom-baikala-poster-1280.webp">
+          <video class="videos__video" aria-label="Хивус идёт по льду Малого Моря на фоне заснеженных гор — съёмка с воздуха" playsinline loading="lazy" preload="none" controls poster="/olkhon38/checkpoint-2/assets/video/hivus-nad-ldom-baikala-poster-1280.webp">
             <source media="(max-width: 600px)" src="/olkhon38/checkpoint-2/assets/video/hivus-nad-ldom-baikala-480.mp4" type="video/mp4">            <source media="(min-width: 1000px)" src="/olkhon38/checkpoint-2/assets/video/hivus-nad-ldom-baikala-1080.mp4" type="video/mp4">            <source src="/olkhon38/checkpoint-2/assets/video/hivus-nad-ldom-baikala-720.mp4">
             <a href="/olkhon38/checkpoint-2/assets/video/hivus-nad-ldom-baikala-720.mp4">Открыть видео</a>
           </video>
@@ -2702,7 +2790,7 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
       <article class="reviews__card" aria-label="Отзыв: Гости прогулки на катере">
         <div class="reviews__card-top">
           <span class="reviews__card-kind"><svg class="icon icon--play icon--sm" aria-hidden="true" focusable="false"><use href="/olkhon38/checkpoint-2/assets/img/icons.svg?v=tpk1p6#i-play"></use></svg>Видеоотзыв</span>                  </div>
-                        <video class="reviews__video" controls playsinline preload="none" aria-label="Видеоотзыв — Гости прогулки на катере" poster="/olkhon38/checkpoint-2/assets/video/review-324.webp" src="/olkhon38/checkpoint-2/assets/video/review-324.mp4"></video>                <div class="reviews__meta">
+                        <video class="reviews__video" controls playsinline loading="lazy" preload="none" aria-label="Видеоотзыв — Гости прогулки на катере" poster="/olkhon38/checkpoint-2/assets/video/review-324.webp"><source src="/olkhon38/checkpoint-2/assets/video/review-324.mp4"></video>                <div class="reviews__meta">
           <div class="reviews__author">
             <span class="reviews__avatar reviews__avatar--1" aria-hidden="true">Г</span>
             <span class="reviews__who">
@@ -4014,6 +4102,5 @@ window.O38_NY = {"available":true,"showButton":true,"defaultOn":false};
   </div>
 </template>
 <div class="o-toasts" id="o-toasts" role="status" aria-live="polite"></div>
-<script type="application/json" id="o38-data">{"v":"1.0.0","api":"/olkhon38/checkpoint-2/api/","debug":false,"preview":false,"season":"winter","seasonMode":"auto","tz":"Asia/Irkutsk","now":"2026-12-08T08:53:18+08:00","brand":"ОЛЬХОН38","contacts":{"phone":"+7 950 127-67-07","phoneHref":"tel:+79501276707","phoneLabel":"Юлия","telegram":"https://t.me/olkhon38","telegramHandle":"@olkhon38","telegramApp":"tg://resolve?domain=olkhon38","messengers":[{"key":"telegram","label":"Написать в Телеграм","url":"https://t.me/olkhon38","icon":"telegram","handle":"@olkhon38","app":"tg://resolve?domain=olkhon38"},{"key":"channel","label":"Наш Телеграм-канал","url":"https://t.me/Olkhon38Baikal","icon":"telegram","handle":"@Olkhon38Baikal","app":"tg://resolve?domain=Olkhon38Baikal"}],"channels":[{"key":"phone","label":"Позвонить","short":"Позвонить","url":"tel:+79501276707","icon":"phone","handle":"+7 950 127-67-07","app":"","ext":false},{"key":"sms","label":"Написать СМС","short":"СМС","url":"sms:+79501276707?\u0026body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D1%8E.","icon":"mail","handle":"+7 950 127-67-07","app":"","ext":false},{"key":"telegram","label":"Написать в Телеграм","url":"https://t.me/olkhon38","icon":"telegram","handle":"@olkhon38","app":"tg://resolve?domain=olkhon38","short":"Телеграм","ext":true}]},"submissions":false,"tours":[{"id":"na-baikal","url":"/olkhon38/checkpoint-2/tours/na-baikal/","title":"«На Байкал» из Иркутска","season":"winter","price":13000,"priceNote":"с человека","slots":["Выезд в 8:00"]},{"id":"yuzhny-bereg","url":"/olkhon38/checkpoint-2/tours/yuzhny-bereg/","title":"Южный берег Ольхона","season":"winter","price":5200,"priceNote":"с человека","slots":["10:00–14:00","14:00–18:00"]},{"id":"rassvet-khoboy","url":"/olkhon38/checkpoint-2/tours/rassvet-khoboy/","title":"Рассвет на мысе Хобой","season":"winter","price":5200,"priceNote":"с человека","slots":["6:00–10:00"]},{"id":"ostrova-malogo-morya","url":"/olkhon38/checkpoint-2/tours/ostrova-malogo-morya/","title":"Острова Малого Моря","season":"summer","price":"","priceNote":"","slots":["10:00–15:00","15:00–20:00"]},{"id":"zakat-kharantsy","url":"/olkhon38/checkpoint-2/tours/zakat-kharantsy/","title":"Закат на островах Харанцы","season":"summer","price":"от 2000","priceNote":"с человека в сборной группе","slots":["19:00–20:30"]},{"id":"khoboy-kater","url":"/olkhon38/checkpoint-2/tours/khoboy-kater/","title":"Мыс Хобой на катере","season":"summer","price":"","priceNote":"","slots":["10:00–14:30","14:30–19:00"]},{"id":"ogoy","url":"/olkhon38/checkpoint-2/tours/ogoy/","title":"Остров Огой","season":"summer","price":"","priceNote":"","slots":["9:00–12:00","12:00–15:00","15:00–18:00"]},{"id":"kombo-khoboy","url":"/olkhon38/checkpoint-2/tours/kombo-khoboy/","title":"Хобой на «буханке» и на катере","season":"summer","price":"","priceNote":"","slots":["10:00–18:00"]},{"id":"transfer-mrs","url":"/olkhon38/checkpoint-2/tours/transfer-mrs/","title":"Трансфер на катере из МРС в Хужир","season":"summer","price":"","priceNote":"","slots":[]},{"id":"arenda-katera","url":"/olkhon38/checkpoint-2/tours/arenda-katera/","title":"Хивус или катер для своей компании","season":"all","price":"","priceNote":"","slots":[]},{"id":"kejtering","url":"/olkhon38/checkpoint-2/tours/kejtering/","title":"Обеды и ужины на берегу","season":"all","price":"","priceNote":"","slots":[]},{"id":"sobytiya","url":"/olkhon38/checkpoint-2/tours/sobytiya/","title":"Праздники и свадьбы на острове","season":"all","price":"","priceNote":"","slots":[]}],"metrikaId":"","policyVersion":"2026-12-05","newyear":{"enabled":true,"button_mode":"auto","default_on":false,"greeting":"С наступающим! Праздничный режим включён","snow_density":32,"garland":true,"countdown":true,"fireworks":true,"sound":true,"gift":true,"promo_title":"Зима 2027 уже открыта для записи","promo_text":"Встретьте рассвет на мысе Хобой: чистый лёд, ледяные пещеры Харанцов, скала «Три брата», а потом — рыбный пирог с брусникой и горячий чай с чабрецом. Лучше записаться заранее.","promo_button":"Забронировать рассвет","promo_tour":"rassvet-khoboy"},"effects":{"preloader":true,"cursor":false,"gauge":true,"magnetic":false,"bubbles":false,"grain":false},"page":"home"}</script><script src="/olkhon38/checkpoint-2/assets/dist/site.js?v=tppbss" defer></script>
-</body>
+<script type="application/json" id="o38-data">{"v":"1.0.0","api":"/olkhon38/checkpoint-2/api/","debug":false,"preview":false,"season":"winter","seasonMode":"auto","tz":"Asia/Irkutsk","now":"2026-12-08T15:41:31+08:00","brand":"ОЛЬХОН38","contacts":{"phone":"+7 950 127-67-07","phoneHref":"tel:+79501276707","phoneLabel":"Юлия","telegram":"https://t.me/olkhon38","telegramHandle":"@olkhon38","telegramApp":"tg://resolve?domain=olkhon38","messengers":[{"key":"telegram","label":"Написать в Телеграм","url":"https://t.me/olkhon38","icon":"telegram","handle":"@olkhon38","app":"tg://resolve?domain=olkhon38"},{"key":"channel","label":"Наш Телеграм-канал","url":"https://t.me/Olkhon38Baikal","icon":"telegram","handle":"@Olkhon38Baikal","app":"tg://resolve?domain=Olkhon38Baikal"}],"channels":[{"key":"phone","label":"Позвонить","short":"Позвонить","url":"tel:+79501276707","icon":"phone","handle":"+7 950 127-67-07","app":"","ext":false},{"key":"sms","label":"Написать СМС","short":"СМС","url":"sms:+79501276707?\u0026body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D1%8E.","icon":"mail","handle":"+7 950 127-67-07","app":"","ext":false},{"key":"telegram","label":"Написать в Телеграм","url":"https://t.me/olkhon38","icon":"telegram","handle":"@olkhon38","app":"tg://resolve?domain=olkhon38","short":"Телеграм","ext":true}]},"submissions":false,"tours":[{"id":"na-baikal","url":"/olkhon38/checkpoint-2/tours/na-baikal/","title":"«На Байкал» из Иркутска","season":"winter","price":13000,"priceNote":"с человека","slots":["Выезд в 8:00"]},{"id":"yuzhny-bereg","url":"/olkhon38/checkpoint-2/tours/yuzhny-bereg/","title":"Южный берег Ольхона","season":"winter","price":5200,"priceNote":"с человека","slots":["10:00–14:00","14:00–18:00"]},{"id":"rassvet-khoboy","url":"/olkhon38/checkpoint-2/tours/rassvet-khoboy/","title":"Рассвет на мысе Хобой","season":"winter","price":5200,"priceNote":"с человека","slots":["6:00–10:00"]},{"id":"ostrova-malogo-morya","url":"/olkhon38/checkpoint-2/tours/ostrova-malogo-morya/","title":"Острова Малого Моря","season":"summer","price":"","priceNote":"","slots":["10:00–15:00","15:00–20:00"]},{"id":"zakat-kharantsy","url":"/olkhon38/checkpoint-2/tours/zakat-kharantsy/","title":"Закат на островах Харанцы","season":"summer","price":"от 2000","priceNote":"с человека в сборной группе","slots":["19:00–20:30"]},{"id":"khoboy-kater","url":"/olkhon38/checkpoint-2/tours/khoboy-kater/","title":"Мыс Хобой на катере","season":"summer","price":"","priceNote":"","slots":["10:00–14:30","14:30–19:00"]},{"id":"ogoy","url":"/olkhon38/checkpoint-2/tours/ogoy/","title":"Остров Огой","season":"summer","price":"","priceNote":"","slots":["9:00–12:00","12:00–15:00","15:00–18:00"]},{"id":"kombo-khoboy","url":"/olkhon38/checkpoint-2/tours/kombo-khoboy/","title":"Хобой на «буханке» и на катере","season":"summer","price":"","priceNote":"","slots":["10:00–18:00"]},{"id":"transfer-mrs","url":"/olkhon38/checkpoint-2/tours/transfer-mrs/","title":"Трансфер на катере из МРС в Хужир","season":"summer","price":"","priceNote":"","slots":[]},{"id":"arenda-katera","url":"/olkhon38/checkpoint-2/tours/arenda-katera/","title":"Хивус или катер для своей компании","season":"all","price":"","priceNote":"","slots":[]},{"id":"kejtering","url":"/olkhon38/checkpoint-2/tours/kejtering/","title":"Обеды и ужины на берегу","season":"all","price":"","priceNote":"","slots":[]},{"id":"sobytiya","url":"/olkhon38/checkpoint-2/tours/sobytiya/","title":"Праздники и свадьбы на острове","season":"all","price":"","priceNote":"","slots":[]}],"metrikaId":"","policyVersion":"2026-12-05","newyear":{"enabled":true,"button_mode":"auto","default_on":false,"greeting":"С наступающим! Праздничный режим включён","snow_density":32,"garland":true,"countdown":true,"fireworks":true,"sound":true,"gift":true,"promo_title":"Зима 2027 уже открыта для записи","promo_text":"Встретьте рассвет на мысе Хобой: чистый лёд, ледяные пещеры Харанцов, скала «Три брата», а потом — рыбный пирог с брусникой и горячий чай с чабрецом. Лучше записаться заранее.","promo_button":"Забронировать рассвет","promo_tour":"rassvet-khoboy"},"effects":{"preloader":true,"cursor":false,"gauge":true,"magnetic":false,"bubbles":false,"grain":false},"page":"home"}</script></body>
 </html>
